@@ -1,0 +1,7 @@
+; Import definition for Script Hook RDR2 (ScriptHookRDR2.dll, dev-c.com),
+; used only to build RDR2MaxScriptHook.asi (tools/scripthook_asi.cpp).
+; The DLL exports MSVC-mangled C++ names; "alias == import name" gives the
+; mangled name a plain C alias that MinGW can link against.
+LIBRARY ScriptHookRDR2.dll
+EXPORTS
+rdr2max_sh_script_wait == "?scriptWait@@YAXK@Z"

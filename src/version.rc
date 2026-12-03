@@ -1,0 +1,34 @@
+// Version resource. ReShade shows this version in its Add-ons tab (without it
+// the add-on is listed as v0.0.0.0). The numbers come from CMakeLists.txt
+// (project VERSION), passed in as RDR2MAX_VERSION_* definitions.
+#include <winver.h>
+
+#define RDR2MAX_STR2(x) #x
+#define RDR2MAX_STR(x) RDR2MAX_STR2(x)
+#define RDR2MAX_VERSION_TEXT RDR2MAX_STR(RDR2MAX_VERSION_MAJOR) "." RDR2MAX_STR(RDR2MAX_VERSION_MINOR) "." RDR2MAX_STR(RDR2MAX_VERSION_PATCH) ".0"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION RDR2MAX_VERSION_MAJOR, RDR2MAX_VERSION_MINOR, RDR2MAX_VERSION_PATCH, 0
+PRODUCTVERSION RDR2MAX_VERSION_MAJOR, RDR2MAX_VERSION_MINOR, RDR2MAX_VERSION_PATCH, 0
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+	BLOCK "StringFileInfo"
+	BEGIN
+		BLOCK "040904B0"
+		BEGIN
+			VALUE "FileDescription", "RDR2 Max ReShade add-on for Red Dead Redemption 2"
+			VALUE "FileVersion", RDR2MAX_VERSION_TEXT
+			VALUE "ProductName", "RDR2 Max"
+			VALUE "ProductVersion", RDR2MAX_VERSION_TEXT
+			VALUE "OriginalFilename", "RDR2Max.addon64"
+		END
+	END
+	BLOCK "VarFileInfo"
+	BEGIN
+		VALUE "Translation", 0x409, 1200
+	END
+END

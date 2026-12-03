@@ -1,0 +1,33 @@
+// RDR2MaxGuard.exe: version resource. No manifest beyond MinGW's default
+// (asInvoker): the guard must not ask for admin, Steam starts it silently.
+#include <winver.h>
+
+#define RDR2MAX_STR2(x) #x
+#define RDR2MAX_STR(x) RDR2MAX_STR2(x)
+#define RDR2MAX_VERSION_TEXT RDR2MAX_STR(RDR2MAX_VERSION_MAJOR) "." RDR2MAX_STR(RDR2MAX_VERSION_MINOR) "." RDR2MAX_STR(RDR2MAX_VERSION_PATCH) ".0"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION RDR2MAX_VERSION_MAJOR, RDR2MAX_VERSION_MINOR, RDR2MAX_VERSION_PATCH, 0
+PRODUCTVERSION RDR2MAX_VERSION_MAJOR, RDR2MAX_VERSION_MINOR, RDR2MAX_VERSION_PATCH, 0
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+	BLOCK "StringFileInfo"
+	BEGIN
+		BLOCK "040904B0"
+		BEGIN
+			VALUE "FileDescription", "RDR2 Max guard: restores mod files, then starts Red Dead Redemption 2"
+			VALUE "FileVersion", RDR2MAX_VERSION_TEXT
+			VALUE "ProductName", "RDR2 Max"
+			VALUE "ProductVersion", RDR2MAX_VERSION_TEXT
+			VALUE "OriginalFilename", "RDR2MaxGuard.exe"
+		END
+	END
+	BLOCK "VarFileInfo"
+	BEGIN
+		VALUE "Translation", 0x409, 1200
+	END
+END

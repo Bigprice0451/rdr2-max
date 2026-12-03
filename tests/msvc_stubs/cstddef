@@ -1,0 +1,5 @@
+// Minimal <cstddef> for the MSVC-ABI layout check (tests/run_tests.sh).
+#pragma once
+typedef unsigned long long size_t;
+typedef long long ptrdiff_t;
+namespace std { using ::size_t; using ::ptrdiff_t; }
